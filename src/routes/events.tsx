@@ -23,8 +23,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import abstractBook from "@/assets/book/abstract-book.pdf";
+import secondabstarct from "@/assets/book/2nd-Abstract-Book.pdf";
 import { useState } from "react";
-import confschedule from "@/assets/schedule/conference-schedule.pdf"
+
 
 export const Route = createFileRoute("/events")({
   head: () => ({
@@ -200,13 +201,14 @@ function EventsPage() {
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
                 <a
-                  href={confschedule}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-accent-foreground hover:brightness-95"
-                >
-                  Conference Schedule
-                </a>
+  href={secondabstarct}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="inline-flex items-center gap-2 rounded-md bg-accent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-accent-foreground hover:brightness-95"
+>
+  <BookOpen className="h-4 w-4" />
+  Abstract Book
+</a>
                 <a
                   href="#timeline"
                   className="inline-flex items-center gap-2 rounded-md bg-accent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-accent-foreground hover:brightness-95"
