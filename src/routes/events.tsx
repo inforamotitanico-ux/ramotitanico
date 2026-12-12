@@ -23,7 +23,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import abstractBook from "@/assets/book/abstract-book.pdf";
-import secondabstarct from "@/assets/book/2nd-Abstract-Book.pdf";
+import secondabstarct from "@/assets/book/2nd-abstract-book.pdf";
 import { useState } from "react";
 
 
