@@ -200,6 +200,13 @@ function EventsPage() {
                 shift in the humanities for the 21st century.
               </p>
               <div className="mt-7 flex flex-wrap gap-3">
+                
+                <a
+                  href="#timeline"
+                  className="inline-flex items-center gap-2 rounded-md bg-accent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-accent-foreground hover:brightness-95"
+                >
+                  View Timeline
+                </a>
                 <a
   href={secondabstarct}
   target="_blank"
@@ -209,12 +216,6 @@ function EventsPage() {
   <BookOpen className="h-4 w-4" />
   Abstract Book
 </a>
-                <a
-                  href="#timeline"
-                  className="inline-flex items-center gap-2 rounded-md bg-accent px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-semibold text-accent-foreground hover:brightness-95"
-                >
-                  View Timeline
-                </a>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-px bg-primary-foreground/15">
