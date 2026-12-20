@@ -1,12 +1,14 @@
 
+import { useEffect } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { articles } from "@/lib/articles-data";
-
-const JOURNAL_TITLE = "Academia Humanities Review";
-const JOURNAL_VOLUME = "1";
-const JOURNAL_ISSUE = "1";
-const PUBLICATION_YEAR = "2026";
-const SITE_URL = "https://ramotitanico.eu";
+import {
+  JOURNAL_ISSUE,
+  JOURNAL_TITLE,
+  JOURNAL_VOLUME,
+  PUBLICATION_YEAR,
+  getArticleScholarHead,
+} from "@/lib/article-scholar-head";
 
 export const Route = createFileRoute("/articles/$slug")({
   loader: ({ params }) => {
@@ -20,72 +22,10 @@ export const Route = createFileRoute("/articles/$slug")({
       };
     }
 
-    const article = loaderData;
-    const pages = article.pages.replace(/[–—]/g, "-").split("-");
-    const pdfUrl = new URL(article.pdf, SITE_URL).href;
-    const articleUrl = `${SITE_URL}/articles/${article.slug}`;
-
+    const head = getArticleScholarHead(loaderData);
     return {
-      meta: [
-        { title: `${article.title} | ${JOURNAL_TITLE}` },
-        {
-          name: "description",
-          content: article.abstract,
-        },
-        {
-          name: "keywords",
-          content: article.keywords.join(", "),
-        },
-
-        // Google Scholar metadata
-        { name: "citation_title", content: article.title },
-
-        ...article.authors.split(",").map((author) => ({
-          name: "citation_author",
-          content: author.trim(),
-        })),
-
-        {
-          name: "citation_publication_date",
-          content: PUBLICATION_YEAR,
-        },
-        {
-          name: "citation_journal_title",
-          content: JOURNAL_TITLE,
-        },
-        {
-          name: "citation_volume",
-          content: JOURNAL_VOLUME,
-        },
-        {
-          name: "citation_issue",
-          content: JOURNAL_ISSUE,
-        },
-        {
-          name: "citation_firstpage",
-          content: pages[0]?.trim() || "",
-        },
-        {
-          name: "citation_lastpage",
-          content: pages[1]?.trim() || "",
-        },
-        {
-          name: "citation_pdf_url",
-          content: pdfUrl,
-        },
-
-        // Open Graph metadata
-        { property: "og:type", content: "article" },
-        { property: "og:title", content: article.title },
-        { property: "og:description", content: article.abstract },
-        { property: "og:url", content: articleUrl },
-      ],
-      links: [
-        {
-          rel: "canonical",
-          href: articleUrl,
-        },
-      ],
+      meta: head.meta,
+      links: head.links,
     };
   },
 
@@ -95,6 +35,10 @@ export const Route = createFileRoute("/articles/$slug")({
 function ArticlePage() {
   const article = Route.useLoaderData();
   console.log("PDF URL:", article?.pdf);
+
+  useEffect(() => {
+    document.head.querySelectorAll("meta[data-ssr]").forEach((tag) => tag.remove());
+  }, [article?.slug]);
 
   if (!article) {
     return (
