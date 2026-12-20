@@ -1,5 +1,5 @@
 // src/routes/current-issue.tsx
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { FileText, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/ui/page-hero";
 import { SectionTitle } from "@/components/ui/section-title";
@@ -95,15 +95,14 @@ function CurrentIssuePage() {
 
           {/* Right - Button and Page Numbers */}
           <div className="flex flex-col items-end gap-3">
-            <a
-              href={article.pdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:scale-105 hover:bg-primary/90"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Read Article
-            </a>
+            <Link
+  to="/articles/$slug"
+  params={{ slug: article.slug }}
+  className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:scale-105 hover:bg-primary/90"
+>
+  <ExternalLink className="h-4 w-4" />
+  Read Article
+</Link>
             
             <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
               pp. {article.pages}
